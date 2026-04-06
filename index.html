@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ChequeShield Advisory | Protect Your Future</title>
+<!-- Load Tailwind CSS v3 with plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#1e40af",
+            "primary-dark": "#1e3a8a",
+            "background-light": "#f0f4ff",
+            "background-dark": "#0f172a",
+            "danger": "#dc2626",
+            "warning": "#f59e0b",
+            "success-green": "#22c55e",
+          },
+          fontFamily: {
+            "display": ["Public Sans", "sans-serif"]
+          },
+          borderRadius: {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+        },
+      },
+    }
+  </script>
+<style data-purpose="custom-animations">
+    .step-card:hover {
+      transform: translateY(-8px);
+      transition: transform 0.3s ease;
+    }
+    .hero-gradient {
+      background: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
+    }
+    .mode-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 40px rgba(30, 58, 138, 0.15);
+    }
+    .bank-card:hover {
+      transform: scale(1.05);
+    }
+    .cheque-shadow {
+      box-shadow: 0 40px 100px -20px rgba(0,0,0,0.1);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    /* Tab transition styles */
+    .mode-section {
+      transition: opacity 0.3s ease;
+    }
+    .mode-section.mode-hidden {
+      display: none;
+    }
+    .mode-section.mode-visible {
+      display: block;
+    }
+    .tab-active {
+      background: #22c55e !important;
+      color: white !important;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.3) !important;
+    }
+    .tab-inactive {
+      background: white !important;
+      color: #64748b !important;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    }
+    .dark .tab-inactive {
+      background: #1e293b !important;
+      color: #94a3b8 !important;
+    }
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: #22c55e;
+      color: white;
+      padding: 12px 28px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 15px;
+      box-shadow: 0 10px 30px rgba(34, 197, 94, 0.4);
+      z-index: 9999;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    /* Print-only styles */
+    @media print {
+      header, footer, .tab-btn, .mode-switcher-bar, #entry-mode-section > div > .text-center,
+      #design-mode-section > div > .text-center, .no-print, #design-mode-section .lg\\:col-span-1,
+      .toast, button { display: none !important; }
+      #entry-mode-section, #design-mode-section { display: block !important; }
+      .entry-form-card { box-shadow: none !important; border: none !important; padding: 0 !important; }
+    }
+  </style>
+<style data-purpose="layout-overrides">
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+  </style>
+<style data-purpose="section-backgrounds">
+    /* Subtle gradient for the Intro Section */
+    .intro-gradient-bg {
+      background: linear-gradient(180deg, rgba(240, 244, 255, 1) 0%, rgba(255, 255, 255, 1) 100%);
+    }
+    .dark .intro-gradient-bg {
+      background: linear-gradient(180deg, rgba(15, 23, 42, 1) 0%, rgba(30, 41, 59, 1) 100%);
+    }
+  </style>
+<style data-purpose="nav-header">
+    /* === Modern Minimal SaaS Navbar === */
+    .nav-header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    }
+    .nav-container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+      text-decoration: none;
+      letter-spacing: -0.5px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-brand span {
+      color: #1e40af;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 14px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #475569;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: color 0.15s ease, background-color 0.15s ease;
+      white-space: nowrap;
+      position: relative;
+    }
+    .nav-link:hover {
+      color: #0f172a;
+      background-color: #f1f5f9;
+    }
+    .nav-link.nav-active {
+      color: #1e40af;
+      font-weight: 600;
+    }
+    .nav-link.nav-active::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: #1e40af;
+      border-radius: 1px;
+    }
+    .nav-login-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #1e40af;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .nav-login-btn:hover {
+      background: #1e3a8a;
+      box-shadow: 0 2px 8px rgba(30, 64, 175, 0.3);
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      width: 40px;
+      height: 40px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      border-radius: 8px;
+      transition: background-color 0.15s ease;
+    }
+    .nav-hamburger:hover {
+      background-color: #f1f5f9;
+    }
+    .nav-hamburger-line {
+      display: block;
+      width: 20px;
+      height: 2px;
+      background: #475569;
+      border-radius: 1px;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+    .nav-hamburger-line + .nav-hamburger-line {
+      margin-top: 4px;
+    }
+    .nav-hamburger.open .nav-hamburger-line:nth-child(1) {
+      transform: translateY(6px) rotate(45deg);
+    }
+    .nav-hamburger.open .nav-hamburger-line:nth-child(2) {
+      opacity: 0;
+    }
+    .nav-hamburger.open .nav-hamburger-line:nth-child(3) {
+      transform: translateY(-6px) rotate(-45deg);
+    }
+
+    /* Mobile overlay */
+    .nav-mobile-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.3);
+      z-index: 99;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .nav-mobile-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    /* Mobile drawer */
+    .nav-mobile-drawer {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      max-width: 85vw;
+      background: #ffffff;
+      z-index: 101;
+      padding: 24px 20px;
+      box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
+      transform: translateX(100%);
+      transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      overflow-y: auto;
+    }
+    .nav-mobile-drawer.open {
+      transform: translateX(0);
+    }
+    .nav-mobile-drawer .drawer-link {
+      display: block;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 500;
+      color: #475569;
+      text-decoration: none;
+      border-radius: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .nav-mobile-drawer .drawer-link:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .nav-mobile-drawer .drawer-link.drawer-active {
+      color: #1e40af;
+      font-weight: 600;
+      background: #eff6ff;
+    }
+    .nav-mobile-drawer .drawer-login {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 12px;
+      margin-top: 16px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #ffffff;
+      background: #1e40af;
+      border: none;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-hamburger {
+        display: flex;
+      }
+      .nav-mobile-drawer {
+        display: block;
+      }
+    }
+    @media (max-width: 640px) {
+      .nav-container {
+        padding: 0 16px;
+        height: 56px;
+      }
+      .nav-brand {
+        font-size: 18px;
+      }
+      .nav-login-btn {
+        padding: 7px 16px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body class="font-display bg-background-light dark:bg-background-dark text-slate-900 dark:text-slate-100 antialiased">
+<div class="relative flex min-h-screen flex-col overflow-x-hidden">
+<!-- BEGIN: Modern Minimal Navbar -->
+<header class="nav-header">
+  <nav class="nav-container" aria-label="Main navigation">
+    <!-- Brand -->
+    <a href="index.html" class="nav-brand">Cheque<span>Shield</span></a>
+
+    <!-- Desktop Nav Links -->
+    <ul class="nav-links">
+      <li><a href="index.html" class="nav-link nav-active" aria-current="page">Cheque Shield</a></li>
+      <li><a href="code9.html" class="nav-link">Safe Cheque</a></li>
+      <li><a href="code4.html" class="nav-link">Shield Cheque</a></li>
+      <li><a href="code6.html" class="nav-link">Cheque Guard</a></li>
+      <li><a href="code7.html" class="nav-link">Cheque Safe</a></li>
+      <li><a href="code8.html" class="nav-link">Protect Cheque</a></li>
+    </ul>
+
+    <!-- Right side -->
+    <div class="nav-right">
+      <a href="code.html" class="nav-login-btn" aria-label="Login">Login</a>
+      <!-- Hamburger (mobile only) -->
+      <button class="nav-hamburger" id="hamburger-btn" aria-label="Open menu" aria-expanded="false">
+        <span class="nav-hamburger-line"></span>
+        <span class="nav-hamburger-line"></span>
+        <span class="nav-hamburger-line"></span>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Overlay -->
+<div class="nav-mobile-overlay" id="mobile-overlay"></div>
+
+<!-- Mobile Drawer -->
+<div class="nav-mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <a href="index.html" class="drawer-link drawer-active" aria-current="page">Cheque Shield</a>
+  <a href="code9.html" class="drawer-link">Safe Cheque</a>
+  <a href="code4.html" class="drawer-link">Shield Cheque</a>
+  <a href="code6.html" class="drawer-link">Cheque Guard</a>
+  <a href="code7.html" class="drawer-link">Cheque Safe</a>
+  <a href="code8.html" class="drawer-link">Protect Cheque</a>
+  <a href="code.html" class="drawer-login">Login</a>
+</div>
+<!-- END: Modern Minimal Navbar -->
+<main class="flex-1">
+
+<!-- BEGIN: Hero Section -->
+<section id="hero" class="relative w-full py-12 md:py-24 px-6 md:px-20 overflow-hidden">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6 text-center lg:text-left z-10">
+<div class="inline-flex items-center gap-2 bg-danger/10 text-danger px-4 py-2 rounded-full w-fit mx-auto lg:mx-0 font-bold text-sm border border-danger/20">
+<span class="material-symbols-outlined text-lg">error</span>
+              URGENT ACTION REQUIRED
+            </div>
+<h1 class="text-5xl md:text-7xl font-black leading-[1.1] tracking-tighter text-slate-900 dark:text-white">A Dishonoured Cheque <br/>
+<span class="text-primary">Can Send You to Jail.</span>
+</h1>
+<p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium max-w-xl">Wrong date, misalignment, or payee name = Section 138 legal notice</p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4 justify-center lg:justify-start">
+<a href="perfect.html" class="bg-danger text-white h-16 px-8 rounded-2xl font-black text-xl flex items-center justify-center gap-3 shadow-xl shadow-danger/30 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-2xl">security</span>
+                FIX MY CHEQUE NOW
+              </a>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute inset-0 bg-primary/20 blur-[120px] rounded-full"></div>
+<div class="relative rounded-3xl border-4 border-white dark:border-slate-700 shadow-2xl overflow-hidden aspect-[4/3] bg-slate-200">
+<img alt="Bounced Cheque Visual" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe5e-IkjbO_l8XFjoK4RXasiibs2Eze5OJcVzd9VkAwm7Ye1ctFNmnV7tFfoH2vryIVhMaCSiVSw_jE_RNs01JOA5QVcrFiu2FPrx_MG4qmljUZbKtBayaFbsxhwNctArHfdwli4ttrNZS1e6FM8tZVYb_gRN2OFftQ1H76Ar_rtUSipcsBL6i0KSLSxvGMVBuZBzKcBjdOm8akyF6yLnvdDUy061L3KFg0ERpC5Vv8ZAtPbsQ-gCMcs1GKZ3D85800Rc__1lLuwiT"/>
+<div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+<div class="bg-danger/90 text-white text-6xl md:text-8xl font-black px-10 py-5 rounded-xl rotate-[-15deg] border-8 border-white shadow-2xl tracking-widest uppercase">
+                  BOUNCED
+                </div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: Hero Section -->
+
+<!-- BEGIN: TimelineSection -->
+<section id="features" class="py-20 bg-slate-100 dark:bg-slate-900/50 px-6 md:px-20">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-3xl md:text-5xl font-black text-slate-900 dark:text-white mb-4">WHAT HAPPENS NEXT?</h2>
+<div class="h-2 w-24 bg-primary mx-auto rounded-full"></div>
+</div>
+<div class="grid md:grid-cols-3 gap-8">
+<div class="step-card flex flex-col bg-white dark:bg-slate-800 rounded-[2rem] p-8 shadow-xl border border-slate-200 dark:border-slate-700 relative">
+<div class="absolute -top-6 -left-6 w-16 h-16 bg-danger text-white rounded-full flex items-center justify-center text-3xl font-black shadow-lg border-4 border-white dark:border-slate-800">1</div>
+<div class="w-full h-32 mb-4 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700">
+<img alt="Bank rejects cheque" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuARUo1Dtdfdg9I-6hxWjsomTMtXF8pu3lJ_qbfjgi-GYwdDTcIZDvcTYflPThAgGhX90Ca_vnJ9CPdKGIOnrOt8_k6MWSkrYV857Yi9vzFm9EUMO2czsFL7LfOD7PRhbaA-dJ3qAPmQ_SbJQtzD1XHOU2X5QfGCphghplIUfx70popMl1lowj4X8u3aO60odyfqsP1VN7SKRIdw3SXUcX3xou9SpgIfYFD8fdUN2A8BQL4Pg7ec8PUzmK0aw5DFwIJnfUocgis_dh0"/>
+</div>
+<h3 class="text-2xl font-black text-danger mb-2">BANK REJECTS</h3>
+<p class="text-lg font-medium text-slate-600 dark:text-slate-400">Cheque returned. Bank reports insufficient funds.</p>
+</div>
+<div class="step-card flex flex-col bg-white dark:bg-slate-800 rounded-[2rem] p-8 shadow-xl border border-slate-200 dark:border-slate-700 relative">
+<div class="absolute -top-6 -left-6 w-16 h-16 bg-danger text-white rounded-full flex items-center justify-center text-3xl font-black shadow-lg border-4 border-white dark:border-slate-800">2</div>
+<div class="w-full h-32 mb-4 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700">
+<img alt="Legal notice" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAs97sx8gS2kpS_baYEn5vnjxhHyXmLSbcxmMz_uqM7NKo4yXyCQkn4yyfTYMX-vWEKLy3OZXD1OXcare6wXKptlhrpthl07Ds4TScVXAFFM5S22rWFYuHsHrYBw8ypMcoH8rgN8ghzETApoAC0d6OYPXmmARaClPLATNwQ-CQW1yqZQ8_V-Lw9U9AnuU4ztgjWju3Y-JQj6I_M-ZzYITTE-xtZzIWDsbLDL-6sBZECVg6L8Tn_65JSUoZyxZDek_necXMg9U5FT7E"/>
+</div>
+<h3 class="text-2xl font-black text-danger mb-2">LEGAL NOTICE</h3>
+<p class="text-lg font-medium text-slate-600 dark:text-slate-400">Formal warning letter. Last chance to pay.</p>
+</div>
+<div class="step-card flex flex-col bg-white dark:bg-slate-800 rounded-[2rem] p-8 shadow-xl border border-slate-200 dark:border-slate-700 relative">
+<div class="absolute -top-6 -left-6 w-16 h-16 bg-danger text-white rounded-full flex items-center justify-center text-3xl font-black shadow-lg border-4 border-white dark:border-slate-800">3</div>
+<div class="w-full h-32 mb-4 rounded-xl overflow-hidden bg-slate-100 dark:bg-slate-700">
+<img alt="Police action" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFuZ2kdNrR3JNJ6Zv-k5qoyrhmQg-Uv-3EQ9iPmXKTArz66BYJcKr9OHjt60ny2_bV1MWtymRaI6bKSeKxtLiFSJTc_z3Lg1TDjZLCGw1VWSlbaY49QmyRDdVW__3mg7neRzhS3nWrQpF6GdN9k-yL6XhOqoVb_lhm-vnRETjub0YwYbmNuqKrXzXik4dii5X8j_UbyMJTVDWHD53y-XAeHzF7_6xgzfIPJ52IwhpeNPRIeSemKQYANMpW11_W996MkSsnVcI7mDM"/>
+</div>
+<h3 class="text-2xl font-black text-danger mb-2">POLICE / JAIL</h3>
+<p class="text-lg font-medium text-slate-600 dark:text-slate-400">Police action. Possible arrest and jail time.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: TimelineSection -->
+
+<!-- BEGIN: IntroSection -->
+<section class="py-20 px-6 md:px-20 intro-gradient-bg border-y border-slate-100 dark:border-slate-800">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center"><div class="text-center lg:text-left">
+<h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4">Introducing ChequeShield</h2>
+<p class="text-xl md:text-2xl text-slate-600 dark:text-slate-400 font-medium">India's Fastest, Easiest, Web-Based Cheque Printing Tool.</p>
+<p class="text-lg text-slate-500 dark:text-slate-500 mt-4">Used by CAs, NBFCs &amp; SMBs to stay 138-compliant. No downloads. Works offline too.</p>
+</div>
+<div class="hidden lg:block relative">
+<div class="absolute -inset-4 bg-primary/5 blur-2xl rounded-full"></div>
+<div class="relative bg-white dark:bg-slate-800 rounded-2xl shadow-2xl border border-slate-200 dark:border-slate-700 overflow-hidden transform rotate-2 hover:rotate-0 transition-transform duration-500">
+<div class="bg-slate-50 dark:bg-slate-900 px-4 py-2 border-b border-slate-200 dark:border-slate-700 flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-red-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+</div>
+</div>
+</div></div>
+</section>
+<!-- END: IntroSection -->
+
+<!-- BEGIN: ProductHighlightSection -->
+<section id="pricing" class="py-16 md:py-24 px-6 md:px-20 bg-[#f0f4ff] dark:bg-slate-900/80 overflow-hidden">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
+<div class="flex flex-col gap-6 lg:gap-8">
+<h2 class="text-6xl md:text-[80px] font-black leading-[0.95] tracking-tight text-[#1e3a8a] dark:text-white">
+              Print Cheques.<br/>
+              Zero Mistakes.
+            </h2>
+<p class="text-2xl md:text-3xl text-slate-500 dark:text-slate-400 font-medium flex items-center gap-3">
+              Automatic <span class="text-slate-300">•</span> 100% Compliant
+            </p>
+<div class="flex flex-col sm:flex-row gap-4 pt-4">
+<a href="#entry-mode-section" class="bg-[#22c55e] text-white h-16 px-8 rounded-2xl font-bold text-xl flex items-center justify-center gap-3 shadow-lg shadow-green-500/20 hover:scale-[1.02] transition-transform">
+<span class="material-symbols-outlined text-2xl">print</span>
+                Start Printing Now
+              </a>
+</div>
+</div>
+<div class="relative flex justify-center">
+<div class="bg-white dark:bg-slate-800 rounded-[30px] p-10 md:p-14 w-full max-w-2xl border border-slate-200 dark:border-slate-700 cheque-shadow relative">
+<div class="border-2 border-slate-100 dark:border-slate-700 rounded-xl p-6 md:p-8 space-y-10">
+<div class="flex justify-between items-start">
+<div class="border-2 border-[#1e3a8a] px-6 py-2 rounded font-bold text-[#1e3a8a] dark:text-blue-300">BANK NAME</div>
+<div class="text-right">
+<p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mb-1">Date:</p>
+<p class="text-xl font-medium text-[#1e3a8a] dark:text-white underline underline-offset-8 decoration-dotted decoration-slate-300">24/01/2026</p>
+</div>
+</div>
+<div class="space-y-8">
+<div class="flex items-end gap-4">
+<span class="text-slate-400 italic font-serif">Pay:</span>
+<span class="text-xl md:text-2xl font-medium text-[#1e3a8a] dark:text-white flex-1 border-b border-dotted border-slate-300 pb-1">Mr. Rajesh Kumar</span>
+</div>
+<div class="flex items-end gap-4">
+<span class="text-slate-400 italic font-serif">Rupees:</span>
+<span class="text-xl md:text-2xl font-medium text-[#1e3a8a] dark:text-white flex-1 border-b border-dotted border-slate-300 pb-1">One Lakh Twenty Five Thousand Only</span>
+</div>
+</div>
+<div class="flex justify-between items-end pt-4">
+<div class="border-2 border-green-500 bg-green-50/50 dark:bg-green-900/10 px-6 py-3 rounded-lg flex items-center gap-2">
+<span class="text-2xl font-bold text-green-600">₹ 1,25,000.00</span>
+</div>
+<div class="text-center">
+<div class="mb-2 opacity-30 dark:opacity-50">
+<svg class="stroke-[#1e3a8a] dark:stroke-white fill-none" height="30" viewbox="0 0 100 30" width="100">
+<path d="M10 20 Q 30 5 50 20 T 90 20" stroke-width="2"></path>
+</svg>
+</div>
+<p class="text-[9px] font-bold text-slate-400 uppercase tracking-widest">Authorized Signatory</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: ProductHighlightSection -->
+
+<!-- BEGIN: ModeSwitcherSection (Entry/Design Tabs) -->
+<section class="mode-switcher-bar py-8 px-6 bg-[#f0f4ff] dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-700">
+<div class="max-w-4xl mx-auto">
+<div class="flex justify-center gap-4">
+<button onclick="switchMode('entry')" id="entry-tab-btn" class="tab-btn flex items-center gap-2 px-8 py-3 rounded-xl font-bold text-lg transition-all duration-300 tab-active">
+<span class="material-symbols-outlined">edit</span>
+              Entry Mode
+            </button>
+<button onclick="switchMode('design')" id="design-tab-btn" class="tab-btn flex items-center gap-2 px-8 py-3 rounded-xl font-bold text-lg transition-all duration-300 tab-inactive">
+<span class="material-symbols-outlined">dashboard_customize</span>
+              Design Mode
+            </button>
+</div>
+</div>
+</section>
+<!-- END: ModeSwitcherSection -->
+
+<!-- BEGIN: EntryModeSection -->
+<section id="entry-mode-section" class="mode-section mode-visible py-16 px-6 md:px-20 bg-white dark:bg-slate-900">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4">Entry Mode</h2>
+<p class="text-xl text-slate-600 dark:text-slate-400 font-medium">Fill in your cheque details below and preview in real-time</p>
+</div>
+
+<div class="grid lg:grid-cols-2 gap-12">
+<!-- Entry Form -->
+<div class="entry-form-card bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-700">
+<h3 class="text-2xl font-bold text-primary-dark dark:text-white mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">edit_note</span>
+                Cheque Details
+              </h3>
+<form id="cheque-form" class="space-y-6" onsubmit="return false;">
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Date</label>
+<input id="entry-date" type="text" placeholder="DD/MM/YYYY" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-primary focus:border-primary transition" value="24/01/2026">
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Payee Name</label>
+<input id="entry-payee" type="text" placeholder="Enter payee name" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-primary focus:border-primary transition" value="Mr. Rajesh Kumar">
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Amount (₹)</label>
+<input id="entry-amount" type="text" placeholder="Enter amount (e.g. 125000)" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-primary focus:border-primary transition" value="1,25,000.00">
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Amount in Words</label>
+<textarea id="entry-words" rows="2" placeholder="Amount in words (auto-converted)" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-primary focus:border-primary transition resize-none">One Lakh Twenty Five Thousand Only</textarea>
+</div>
+<div>
+<label class="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">Bank Name</label>
+<input id="entry-bank" type="text" placeholder="Enter bank name" class="w-full px-4 py-3 rounded-xl border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 focus:ring-2 focus:ring-primary focus:border-primary transition" value="HDFC Bank">
+</div>
+<div class="flex gap-4 pt-4">
+<button type="button" onclick="printCheque()" class="flex-1 bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-dark transition shadow-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">print</span>
+                    Print Cheque
+                  </button>
+<button type="button" onclick="clearForm()" class="px-6 bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 py-3 rounded-xl font-bold hover:bg-slate-300 dark:hover:bg-slate-600 transition">
+                    Clear
+                  </button>
+</div>
+</form>
+</div>
+
+<!-- Live Preview -->
+<div>
+<h3 class="text-2xl font-bold text-primary-dark dark:text-white mb-6 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">visibility</span>
+                Live Preview
+              </h3>
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-2xl border border-slate-200 dark:border-slate-700 sticky top-24">
+<div id="entry-preview" class="border-2 border-slate-100 dark:border-slate-700 rounded-xl p-6 space-y-8 transition-all duration-200">
+<div class="flex justify-between items-start">
+<div id="preview-bank-box" class="border-2 border-[#1e3a8a] px-4 py-2 rounded font-bold text-sm text-[#1e3a8a] dark:text-blue-300">HDFC Bank</div>
+<div class="text-right">
+<p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-1">Date:</p>
+<p id="preview-date" class="text-base font-medium text-[#1e3a8a] dark:text-white">24/01/2026</p>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex items-end gap-3">
+<span class="text-slate-400 italic font-serif text-sm">Pay:</span>
+<span id="preview-payee" class="text-base font-medium text-[#1e3a8a] dark:text-white flex-1 border-b border-dotted border-slate-300 pb-1">Mr. Rajesh Kumar</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-slate-400 italic font-serif text-sm">Rs:</span>
+<span id="preview-words" class="text-base font-medium text-[#1e3a8a] dark:text-white flex-1 border-b border-dotted border-slate-300 pb-1">One Lakh Twenty Five Thousand Only</span>
+</div>
+</div>
+<div class="flex justify-between items-end pt-2">
+<div class="border-2 border-green-500 bg-green-50/50 dark:bg-green-900/10 px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600">currency_rupee</span>
+<span id="preview-amount" class="text-lg font-bold text-green-600">1,25,000.00</span>
+</div>
+<div class="text-center">
+<div class="mb-2 opacity-30 dark:opacity-50">
+<svg class="stroke-[#1e3a8a] dark:stroke-white fill-none" height="24" viewBox="0 0 100 30" width="80">
+<path d="M10 20 Q 30 5 50 20 T 90 20" stroke-width="2"></path>
+</svg>
+</div>
+<p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Authorized Signatory</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: EntryModeSection -->
+
+<!-- BEGIN: DesignModeSection -->
+<section id="design-mode-section" class="mode-section mode-hidden py-16 px-6 md:px-20 bg-white dark:bg-slate-900">
+<div class="max-w-6xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-4">Design Mode</h2>
+<p class="text-xl text-slate-600 dark:text-slate-400 font-medium">Customize layout, fonts, positions and upload your logo</p>
+</div>
+
+<div class="grid lg:grid-cols-3 gap-8">
+<!-- Design Controls -->
+<div class="lg:col-span-1 space-y-6">
+<!-- Cheque Data Fields -->
+<div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+<h3 class="text-lg font-bold text-primary-dark dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                  Cheque Data
+                </h3>
+<div class="space-y-3">
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Date</label>
+<input id="design-date" type="text" placeholder="DD/MM/YYYY" value="24/01/2026" oninput="updateDesignPreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary transition">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Payee Name</label>
+<input id="design-payee" type="text" placeholder="Enter payee name" value="Mr. Rajesh Kumar" oninput="updateDesignPreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary transition">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Amount (₹)</label>
+<input id="design-amount" type="text" placeholder="Enter amount" value="1,25,000.00" oninput="onDesignAmountInput()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary transition">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Amount in Words</label>
+<textarea id="design-words" rows="2" oninput="updateDesignPreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm resize-none focus:ring-2 focus:ring-primary transition">One Lakh Twenty Five Thousand Only</textarea>
+</div>
+</div>
+</div>
+
+<!-- Font & Layout Settings -->
+<div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+<h3 class="text-lg font-bold text-primary-dark dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">text_fields</span>
+                  Font &amp; Layout
+                </h3>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Font Family</label>
+<select id="design-font-family" onchange="updateDesignPreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary transition">
+<option value="Public Sans" selected>Public Sans</option>
+<option value="Roboto">Roboto</option>
+<option value="Open Sans">Open Sans</option>
+<option value="Montserrat">Montserrat</option>
+<option value="Lato">Lato</option>
+</select>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Font Size</label>
+<input id="design-font-size" type="range" min="10" max="24" value="14" oninput="updateDesignPreview()" class="w-full accent-primary">
+<div class="flex justify-between text-xs text-slate-500 mt-1">
+<span>10px</span>
+<span id="font-size-label">14px</span>
+<span>24px</span>
+</div>
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Text Color</label>
+<div class="flex gap-2">
+<input id="design-text-color" type="color" value="#1e40af" oninput="updateDesignPreview()" class="w-10 h-10 rounded-lg cursor-pointer border-2 border-slate-300 dark:border-slate-600">
+<input id="design-text-color-hex" type="text" value="#1e40af" oninput="syncColorFromHex()" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm font-mono">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Bank & Appearance -->
+<div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+<h3 class="text-lg font-bold text-primary-dark dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">palette</span>
+                  Bank &amp; Appearance
+                </h3>
+<div class="space-y-4">
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Bank Name</label>
+<input id="design-bank" type="text" value="HDFC Bank" oninput="updateDesignPreview()" class="w-full px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm focus:ring-2 focus:ring-primary transition">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Border Color</label>
+<div class="flex gap-2">
+<input id="design-border-color" type="color" value="#1e3a8a" oninput="updateDesignPreview()" class="w-10 h-10 rounded-lg cursor-pointer border-2 border-slate-300 dark:border-slate-600">
+<input type="text" value="#1e3a8a" class="flex-1 px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-700 text-sm font-mono text-slate-500">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Position Adjustments -->
+<div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+<h3 class="text-lg font-bold text-primary-dark dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">open_with</span>
+                  Position Adjust
+                </h3>
+<div class="space-y-3">
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Date X Offset</label>
+<input id="design-date-x" type="range" min="0" max="100" value="0" oninput="updateDesignPreview()" class="w-full accent-primary">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Payee Y Offset</label>
+<input id="design-payee-y" type="range" min="0" max="50" value="0" oninput="updateDesignPreview()" class="w-full accent-primary">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Amount Size</label>
+<input id="design-amount-size" type="range" min="12" max="28" value="16" oninput="updateDesignPreview()" class="w-full accent-primary">
+</div>
+<div>
+<label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Words Size</label>
+<input id="design-words-size" type="range" min="10" max="20" value="14" oninput="updateDesignPreview()" class="w-full accent-primary">
+</div>
+</div>
+</div>
+</div>
+
+<!-- Logo Upload -->
+<div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-6 shadow-lg border border-slate-200 dark:border-slate-700">
+<h3 class="text-lg font-bold text-primary-dark dark:text-white mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">add_photo_alternate</span>
+                  Upload Logo
+                </h3>
+<div class="border-2 border-dashed border-slate-300 dark:border-slate-600 rounded-xl p-6 text-center hover:border-primary transition cursor-pointer relative">
+<span class="material-symbols-outlined text-4xl text-slate-400 mb-2">cloud_upload</span>
+<p class="text-sm font-medium text-slate-600 dark:text-slate-400">Click to upload or drag &amp; drop</p>
+<p class="text-xs text-slate-400 mt-1">PNG, JPG up to 2MB</p>
+<input id="design-logo-upload" type="file" accept="image/*" onchange="handleLogoUpload()" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+</div>
+<div id="design-logo-preview" class="mt-3 hidden flex justify-center">
+<img id="design-logo-img" src="" alt="Logo" class="h-12 rounded-lg shadow">
+</div>
+</div>
+
+<!-- Print Button -->
+<div class="flex gap-3">
+<button onclick="printCheque()" class="flex-1 bg-primary text-white py-3 rounded-xl font-bold hover:bg-primary-dark transition shadow-lg flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xl">print</span>
+                  Print Cheque
+                </button>
+</div>
+</div>
+
+<!-- Design Preview -->
+<div class="lg:col-span-2">
+<div class="bg-slate-50 dark:bg-slate-800 rounded-3xl p-8 shadow-xl border border-slate-200 dark:border-slate-700 sticky top-24">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-xl font-bold text-primary-dark dark:text-white flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">preview</span>
+                    Design Preview
+                  </h3>
+<div class="flex gap-2">
+<button onclick="resetDesign()" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600 transition flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">restart_alt</span>
+                      Reset
+                    </button>
+</div>
+</div>
+<div class="bg-white dark:bg-slate-900 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700">
+<div id="design-preview-cheque" class="border-2 border-slate-100 dark:border-slate-700 rounded-xl p-6 space-y-8 relative">
+<!-- Grid overlay for alignment -->
+<div id="design-grid" class="absolute inset-0 opacity-10 pointer-events-none hidden">
+<div class="grid grid-cols-12 grid-rows-8 h-full w-full">
+<div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div><div class="border border-slate-400"></div>
+</div>
+</div>
+<div class="flex justify-between items-start relative z-10">
+<div class="flex items-center gap-3">
+<div id="design-logo-container" class="w-10 h-10 bg-slate-200 dark:bg-slate-700 rounded-full flex items-center justify-center hidden">
+<img id="design-logo-img-2" src="" alt="Logo" class="w-8 h-8 rounded-full object-cover">
+</div>
+<div id="design-bank-box" class="border-2 border-[#1e3a8a] px-4 py-2 rounded font-bold text-sm" style="color: #1e3a8a;">HDFC Bank</div>
+</div>
+<div id="design-date-container" class="text-right">
+<p class="text-[9px] text-slate-400 font-bold uppercase tracking-widest mb-1">Date:</p>
+<p id="design-preview-date" class="font-medium" style="color: #1e40af;">24/01/2026</p>
+</div>
+</div>
+<div id="design-payee-container" class="space-y-6 relative z-10">
+<div class="flex items-end gap-3">
+<span class="text-slate-400 italic font-serif text-sm">Pay:</span>
+<span id="design-preview-payee" class="font-medium flex-1 border-b-2 border-dotted border-slate-300 pb-1" style="color: #1e40af;">Mr. Rajesh Kumar</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-slate-400 italic font-serif text-sm">Rs:</span>
+<span id="design-preview-words" class="font-medium flex-1 border-b-2 border-dotted border-slate-300 pb-1" style="color: #1e40af;">One Lakh Twenty Five Thousand Only</span>
+</div>
+</div>
+<div class="flex justify-between items-end pt-2 relative z-10">
+<div class="border-2 border-green-500 bg-green-50/50 dark:bg-green-900/10 px-4 py-2 rounded-lg flex items-center gap-2">
+<span class="material-symbols-outlined text-green-600">currency_rupee</span>
+<span id="design-preview-amount" class="font-bold" style="color: #16a34a; font-size: 16px;">1,25,000.00</span>
+</div>
+<div class="text-center">
+<div class="mb-2 opacity-30 dark:opacity-50">
+<svg class="stroke-[#1e3a8a] dark:stroke-white fill-none" height="24" viewBox="0 0 100 30" width="80">
+<path d="M10 20 Q 30 5 50 20 T 90 20" stroke-width="2"></path>
+</svg>
+</div>
+<p class="text-[8px] font-bold text-slate-400 uppercase tracking-widest">Authorized Signatory</p>
+</div>
+</div>
+<!-- Draggable handles -->
+<div class="absolute top-4 right-4 w-6 h-6 bg-primary rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-move z-20 hover:scale-125 transition">
+<span class="material-symbols-outlined text-white text-xs">open_with</span>
+</div>
+<div class="absolute bottom-1/3 left-1/4 w-6 h-6 bg-danger rounded-full border-2 border-white shadow-lg flex items-center justify-center cursor-move z-20 hover:scale-125 transition">
+<span class="material-symbols-outlined text-white text-xs">open_with</span>
+</div>
+</div>
+</div>
+<div class="mt-4 flex flex-wrap gap-3 justify-center">
+<button onclick="toggleGrid()" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600 transition flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">grid_on</span>
+                    Toggle Grid
+                  </button>
+<button onclick="resetDesign()" class="bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-300 px-4 py-2 rounded-lg font-semibold text-sm hover:bg-slate-300 dark:hover:bg-slate-600 transition flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">center_focus_strong</span>
+                    Reset Design
+                  </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: DesignModeSection -->
+
+<!-- BEGIN: SupportedBanksSection -->
+<section id="faq" class="py-16 px-6 bg-white dark:bg-slate-900">
+<div class="container mx-auto">
+<div class="text-center mb-12">
+<h3 class="text-xl font-bold text-slate-400 uppercase tracking-widest">Supported Banks</h3>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6">
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">HDFC</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">SBI</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">ICICI</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">AXIS</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">PNB</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">KOTAK</span>
+</div>
+<div class="bank-card bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-lg rounded-2xl p-8 flex items-center justify-center transition cursor-pointer group">
+<span class="text-2xl font-black text-primary group-hover:scale-110 transition">BOB</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: SupportedBanksSection -->
+
+<!-- BEGIN: FAQ Section -->
+<section class="py-16 px-6 md:px-20 bg-slate-50 dark:bg-slate-800/50">
+<div class="max-w-4xl mx-auto">
+<div class="text-center mb-12">
+<h2 class="text-3xl md:text-4xl font-black text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+<p class="text-lg text-slate-600 dark:text-slate-400">Everything you need to know about ChequeShield</p>
+</div>
+<div class="space-y-4">
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-slate-700">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Is ChequeShield free to use?</h4>
+<p class="text-slate-600 dark:text-slate-400">Yes, basic cheque printing is completely free. Premium features like bulk printing and custom templates are available in our paid plans.</p>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-slate-700">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Does it work offline?</h4>
+<p class="text-slate-600 dark:text-slate-400">Yes, once the page is loaded, you can fill in and print cheques without an active internet connection.</p>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-slate-700">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Which banks are supported?</h4>
+<p class="text-slate-600 dark:text-slate-400">ChequeShield supports all major Indian banks including HDFC, SBI, ICICI, AXIS, PNB, Kotak, BOB and more. You can customise the bank name in Design Mode.</p>
+</div>
+<div class="bg-white dark:bg-slate-800 rounded-2xl p-6 shadow-md border border-slate-200 dark:border-slate-700">
+<h4 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Is my data safe?</h4>
+<p class="text-slate-600 dark:text-slate-400">Absolutely. All data is processed locally in your browser. We do not store or transmit your cheque details to any server.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- END: FAQ Section -->
+
+<!-- Scroll to Top Button -->
+<button onclick="window.scrollTo({top: 0, behavior: 'smooth'})" class="fixed bottom-6 right-6 bg-primary text-white p-4 rounded-full shadow-lg hover:bg-primary-dark transition z-40" aria-label="Scroll to top">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M5 10l7-7m0 0l7 7m-7-7v18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+
+<!-- Toast Notification -->
+<div id="toast" class="toast">
+<span class="material-symbols-outlined">check_circle</span>
+<span id="toast-message">Cheque printed successfully!</span>
+</div>
+
+</main>
+<!-- BEGIN: Footer -->
+<footer id="contact" class="bg-primary-dark text-white pt-20 pb-8 px-6 md:px-24">
+<div class="container mx-auto grid md:grid-cols-2 gap-16 mb-20">
+<div>
+<h3 class="text-2xl font-bold mb-8 text-blue-300">Get in Touch</h3>
+<div class="space-y-6 text-gray-300">
+<p><span class="text-white font-semibold">Office:</span> <a href="https://maps.google.com/?q=Signimus+Technologies+Pvt+Ltd+23+PU4+Scheme+54+PU4+Indore+Madhya+Pradesh+452011" target="_blank" class="hover:text-white transition">Signimus Technologies Pvt Ltd 23, PU4, Scheme 54 PU4, Indore, Madhya Pradesh 452011</a></p>
+<p><span class="text-white font-semibold">Phone:</span> <a href="tel:+918225998112" class="hover:text-white transition">+91 8225998112</a></p>
+<p><span class="text-white font-semibold">WhatsApp:</span> <a href="https://wa.me/918225998112" target="_blank" class="hover:text-white transition">+91 8225998112</a></p>
+<div class="space-y-1">
+<p><span class="text-white font-semibold">Email:</span> <a href="mailto:support@chequedishonour.in" class="hover:text-white transition">support@chequedishonour.in</a></p>
+<p class="pl-14"><a href="mailto:info@chequedishonour.in" class="hover:text-white transition">info@chequedishonour.in</a></p>
+<p><span class="text-white font-semibold">Sales:</span> <a href="mailto:sales@chequedishonoured.in" class="hover:text-white transition">sales@chequedishonoured.in</a></p>
+</div>
+</div>
+</div>
+<div class="md:text-right">
+<h3 class="text-2xl font-bold mb-8 text-blue-300">Follow Us</h3>
+<div class="flex md:justify-end gap-4">
+<a class="bg-white/10 p-4 rounded-full hover:bg-white/20 transition" href="https://www.linkedin.com/company/signi-mus/posts/?feedView=all" target="_blank" rel="noopener noreferrer">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+</a>
+<a class="bg-white/10 p-4 rounded-full hover:bg-white/20 transition" href="https://www.facebook.com/signimustech/" target="_blank" rel="noopener noreferrer">
+<svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M9 8h-3v4h3v12h5v-12h3.642l.358-4h-4v-1.667c0-.955.192-1.333 1.115-1.333h2.885v-5h-3.808c-3.596 0-5.192 1.583-5.192 4.615v3.385z"></path></svg>
+</a>
+</div>
+</div>
+</div>
+<div class="border-t border-white/10 pt-8 text-center text-sm text-gray-400">
+<p class="mb-2">© 2026 ChequeShield Pro. All Rights Reserved.</p>
+<p>Powered by <span class="text-blue-300">Signimus Technologies Private Limited</span></p>
+</div>
+</footer>
+<!-- END: Footer -->
+</div>
+
+<!-- JavaScript for Mode Switching & Cheque Preview -->
+<script>
+    // ==========================================
+    // TAB SWITCHING
+    // ==========================================
+    function switchMode(mode) {
+      const entrySection = document.getElementById('entry-mode-section');
+      const designSection = document.getElementById('design-mode-section');
+      const entryTab = document.getElementById('entry-tab-btn');
+      const designTab = document.getElementById('design-tab-btn');
+
+      if (mode === 'entry') {
+        entrySection.classList.remove('mode-hidden');
+        entrySection.classList.add('mode-visible');
+        designSection.classList.remove('mode-visible');
+        designSection.classList.add('mode-hidden');
+
+        entryTab.classList.remove('tab-inactive');
+        entryTab.classList.add('tab-active');
+        designTab.classList.remove('tab-active');
+        designTab.classList.add('tab-inactive');
+
+        entrySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else {
+        designSection.classList.remove('mode-hidden');
+        designSection.classList.add('mode-visible');
+        entrySection.classList.remove('mode-visible');
+        entrySection.classList.add('mode-hidden');
+
+        designTab.classList.remove('tab-inactive');
+        designTab.classList.add('tab-active');
+        entryTab.classList.remove('tab-active');
+        entryTab.classList.add('tab-inactive');
+
+        designSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+
+    // ==========================================
+    // INDIAN NUMBER-TO-WORDS CONVERTER
+    // Converts numeric amounts to Indian format words
+    // ==========================================
+    function numberToWords(num) {
+      if (num === 0) return 'Zero Only';
+      if (num < 0) return 'Minus ' + numberToWords(Math.abs(num));
+
+      const ones = ['', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine',
+                     'Ten', 'Eleven', 'Twelve', 'Thirteen', 'Fourteen', 'Fifteen', 'Sixteen',
+                     'Seventeen', 'Eighteen', 'Nineteen'];
+      const tens = ['', '', 'Twenty', 'Thirty', 'Forty', 'Fifty', 'Sixty', 'Seventy', 'Eighty', 'Ninety'];
+
+      function twoDigit(n) {
+        if (n < 20) return ones[n];
+        return tens[Math.floor(n / 10)] + (n % 10 !== 0 ? ' ' + ones[n % 10] : '');
+      }
+
+      function threeDigit(n) {
+        if (n === 0) return '';
+        if (n < 100) return twoDigit(n);
+        return ones[Math.floor(n / 100)] + ' Hundred' + (n % 100 !== 0 ? ' and ' + twoDigit(n % 100) : '');
+      }
+
+      let result = '';
+      let crore = Math.floor(num / 10000000);
+      let lakh = Math.floor((num % 10000000) / 100000);
+      let thousand = Math.floor((num % 100000) / 1000);
+      let hundred = Math.floor((num % 1000) / 100);
+      let remainder = num % 100;
+
+      if (crore > 0) result += twoDigit(crore) + ' Crore ';
+      if (lakh > 0) result += twoDigit(lakh) + ' Lakh ';
+      if (thousand > 0) result += twoDigit(thousand) + ' Thousand ';
+      if (hundred > 0) result += threeDigit(hundred * 100) + ' ';
+      if (remainder > 0) {
+        if (result !== '' && hundred === 0) result += 'and ';
+        result += twoDigit(remainder);
+      }
+
+      return result.trim() + ' Only';
+    }
+
+    // Parse numeric string (handles commas and decimals)
+    function parseAmount(str) {
+      // Remove commas and spaces
+      let cleaned = str.replace(/[,\s]/g, '');
+      let num = parseFloat(cleaned);
+      return isNaN(num) ? 0 : Math.floor(num);
+    }
+
+    // ==========================================
+    // ENTRY MODE - LIVE PREVIEW UPDATER
+    // Updates the cheque preview in real-time as user types
+    // ==========================================
+
+    // Get all input elements
+    const entryDate = document.getElementById('entry-date');
+    const entryPayee = document.getElementById('entry-payee');
+    const entryAmount = document.getElementById('entry-amount');
+    const entryWords = document.getElementById('entry-words');
+    const entryBank = document.getElementById('entry-bank');
+
+    // Get all preview elements
+    const previewDate = document.getElementById('preview-date');
+    const previewPayee = document.getElementById('preview-payee');
+    const previewAmount = document.getElementById('preview-amount');
+    const previewWords = document.getElementById('preview-words');
+    const previewBankBox = document.getElementById('preview-bank-box');
+
+    // Listen for input changes
+    entryDate.addEventListener('input', function() {
+      previewDate.textContent = this.value || 'DD/MM/YYYY';
+    });
+
+    entryPayee.addEventListener('input', function() {
+      previewPayee.textContent = this.value || 'Payee Name';
+    });
+
+    entryAmount.addEventListener('input', function() {
+      previewAmount.textContent = this.value || '0.00';
+      // Auto-convert numeric amount to Indian words
+      let num = parseAmount(this.value);
+      if (num > 0) {
+        entryWords.value = numberToWords(num);
+        previewWords.textContent = entryWords.value;
+      } else {
+        entryWords.value = '';
+        previewWords.textContent = '';
+      }
+    });
+
+    entryWords.addEventListener('input', function() {
+      previewWords.textContent = this.value || '';
+    });
+
+    entryBank.addEventListener('input', function() {
+      previewBankBox.textContent = this.value || 'BANK NAME';
+    });
+
+    // ==========================================
+    // DESIGN MODE - LIVE PREVIEW UPDATER
+    // Updates the design preview as settings change
+    // ==========================================
+
+    // Handle amount input in Design Mode — auto-convert to words
+    function onDesignAmountInput() {
+      const amountVal = document.getElementById('design-amount').value;
+      const num = parseAmount(amountVal);
+      const wordsEl = document.getElementById('design-words');
+      if (num > 0) {
+        wordsEl.value = numberToWords(num);
+      } else {
+        wordsEl.value = '';
+      }
+      updateDesignPreview();
+    }
+
+    function updateDesignPreview() {
+      // Get cheque data values
+      const dateVal = document.getElementById('design-date') ? document.getElementById('design-date').value : '24/01/2026';
+      const payeeVal = document.getElementById('design-payee') ? document.getElementById('design-payee').value : 'Mr. Rajesh Kumar';
+      const amountVal = document.getElementById('design-amount') ? document.getElementById('design-amount').value : '1,25,000.00';
+      const wordsVal = document.getElementById('design-words') ? document.getElementById('design-words').value : '';
+
+      // Get design control values
+      const fontFamily = document.getElementById('design-font-family').value;
+      const fontSize = document.getElementById('design-font-size').value;
+      const textColor = document.getElementById('design-text-color').value;
+      const bankName = document.getElementById('design-bank').value;
+      const borderColor = document.getElementById('design-border-color').value;
+      const dateX = document.getElementById('design-date-x').value;
+      const payeeY = document.getElementById('design-payee-y').value;
+      const amountSize = document.getElementById('design-amount-size').value;
+      const wordsSize = document.getElementById('design-words-size').value;
+
+      // Update font size label
+      document.getElementById('font-size-label').textContent = fontSize + 'px';
+
+      // Sync hex color input
+      document.getElementById('design-text-color-hex').value = textColor;
+
+      // Apply to preview elements
+      const dateEl = document.getElementById('design-preview-date');
+      const payeeEl = document.getElementById('design-preview-payee');
+      const wordsEl = document.getElementById('design-preview-words');
+      const amountEl = document.getElementById('design-preview-amount');
+      const bankBox = document.getElementById('design-bank-box');
+
+      // Update cheque data in preview
+      dateEl.textContent = dateVal || 'DD/MM/YYYY';
+      payeeEl.textContent = payeeVal || 'Payee Name';
+      amountEl.textContent = amountVal || '0.00';
+      wordsEl.textContent = wordsVal || '';
+
+      // Apply font family to all text
+      [dateEl, payeeEl, wordsEl, amountEl, bankBox].forEach(el => {
+        el.style.fontFamily = "'" + fontFamily + "', sans-serif";
+      });
+
+      // Apply font sizes
+      dateEl.style.fontSize = fontSize + 'px';
+      payeeEl.style.fontSize = fontSize + 'px';
+      wordsEl.style.fontSize = wordsSize + 'px';
+      amountEl.style.fontSize = amountSize + 'px';
+      bankBox.style.fontSize = fontSize + 'px';
+
+      // Apply text color
+      dateEl.style.color = textColor;
+      payeeEl.style.color = textColor;
+      wordsEl.style.color = textColor;
+      bankBox.style.color = textColor;
+
+      // Apply border color
+      bankBox.style.borderColor = borderColor;
+
+      // Apply position offsets
+      dateEl.parentElement.style.transform = 'translateX(' + dateX + 'px)';
+      document.getElementById('design-payee-container').style.transform = 'translateY(' + payeeY + 'px)';
+
+      // Sync bank name
+      bankBox.textContent = bankName || 'BANK NAME';
+    }
+
+    // Sync color picker when hex input changes
+    function syncColorFromHex() {
+      const hexVal = document.getElementById('design-text-color-hex').value;
+      if (/^#[0-9A-Fa-f]{6}$/.test(hexVal)) {
+        document.getElementById('design-text-color').value = hexVal;
+        updateDesignPreview();
+      }
+    }
+
+    // Handle logo upload
+    function handleLogoUpload() {
+      const fileInput = document.getElementById('design-logo-upload');
+      const file = fileInput.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          // Show logo in upload card
+          document.getElementById('design-logo-preview').classList.remove('hidden');
+          document.getElementById('design-logo-img').src = e.target.result;
+          // Show logo in cheque preview
+          document.getElementById('design-logo-container').classList.remove('hidden');
+          document.getElementById('design-logo-img-2').src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Toggle grid overlay
+    function toggleGrid() {
+      const grid = document.getElementById('design-grid');
+      grid.classList.toggle('hidden');
+    }
+
+    // Reset design to defaults
+    function resetDesign() {
+      document.getElementById('design-date').value = '24/01/2026';
+      document.getElementById('design-payee').value = 'Mr. Rajesh Kumar';
+      document.getElementById('design-amount').value = '1,25,000.00';
+      document.getElementById('design-words').value = 'One Lakh Twenty Five Thousand Only';
+      document.getElementById('design-font-family').value = 'Public Sans';
+      document.getElementById('design-font-size').value = 14;
+      document.getElementById('design-text-color').value = '#1e40af';
+      document.getElementById('design-text-color-hex').value = '#1e40af';
+      document.getElementById('design-bank').value = 'HDFC Bank';
+      document.getElementById('design-border-color').value = '#1e3a8a';
+      document.getElementById('design-date-x').value = 0;
+      document.getElementById('design-payee-y').value = 0;
+      document.getElementById('design-amount-size').value = 16;
+      document.getElementById('design-words-size').value = 14;
+      document.getElementById('design-logo-preview').classList.add('hidden');
+      document.getElementById('design-logo-container').classList.add('hidden');
+      document.getElementById('design-grid').classList.add('hidden');
+      updateDesignPreview();
+    }
+
+    // ==========================================
+    // UTILITY FUNCTIONS
+    // ==========================================
+
+    // Print the cheque
+    function printCheque() {
+      showToast('Preparing cheque for printing...');
+      setTimeout(() => {
+        window.print();
+      }, 500);
+    }
+
+    // Clear the entry form
+    function clearForm() {
+      document.getElementById('entry-date').value = '';
+      document.getElementById('entry-payee').value = '';
+      document.getElementById('entry-amount').value = '';
+      document.getElementById('entry-words').value = '';
+      document.getElementById('entry-bank').value = '';
+      // Reset preview to defaults
+      previewDate.textContent = 'DD/MM/YYYY';
+      previewPayee.textContent = 'Payee Name';
+      previewAmount.textContent = '0.00';
+      previewWords.textContent = '';
+      previewBankBox.textContent = 'BANK NAME';
+      showToast('Form cleared successfully!');
+    }
+
+    // Show toast notification
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 3000);
+    }
+
+    // ==========================================
+    // MOBILE HAMBURGER MENU
+    // ==========================================
+    (function() {
+      var hamburger = document.getElementById('hamburger-btn');
+      var overlay = document.getElementById('mobile-overlay');
+      var drawer = document.getElementById('mobile-drawer');
+      var drawerLinks = drawer.querySelectorAll('.drawer-link, .drawer-login');
+
+      function openMenu() {
+        hamburger.classList.add('open');
+        hamburger.setAttribute('aria-expanded', 'true');
+        overlay.classList.add('open');
+        drawer.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeMenu() {
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        overlay.classList.remove('open');
+        drawer.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      hamburger.addEventListener('click', function() {
+        if (drawer.classList.contains('open')) {
+          closeMenu();
+        } else {
+          openMenu();
+        }
+      });
+
+      overlay.addEventListener('click', closeMenu);
+
+      drawerLinks.forEach(function(link) {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Close on Escape key
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape' && drawer.classList.contains('open')) {
+          closeMenu();
+        }
+      });
+    })();
+  </script>
+</body></html>
